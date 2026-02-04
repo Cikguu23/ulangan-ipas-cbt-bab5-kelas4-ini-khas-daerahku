@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CBT Ulangan IPAS Kelas 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f4ff 100%);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-menu {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-menu:hover {
+      transform: scale(1.05);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .bounce-in {
+      animation: bounceIn 0.6s ease-out;
+    }
+    
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    @keyframes slideUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    
+    .option-btn {
+      transition: all 0.2s ease;
+      border: 3px solid transparent;
+    }
+    
+    .option-btn:hover {
+      transform: translateX(5px);
+      border-color: #667eea;
+    }
+    
+    .option-btn.selected {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: #764ba2;
+    }
+    
+    .option-btn.correct {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-color: #059669;
+    }
+    
+    .option-btn.wrong {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border-color: #dc2626;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+    
+    .star {
+      animation: twinkle 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    
+    .confetti {
+      position: fixed;
+      animation: confettiFall 3s linear infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes confettiFall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    .mascot {
+      animation: mascotBounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+    
+    .leaderboard-item {
+      animation: slideIn 0.3s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes slideIn {
+      0% { transform: translateX(-20px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto bg-gradient-to-br from-purple-100 to-pink-100">
+  <div id="app" class="w-full min-h-full gradient-bg"><!-- Welcome Screen -->
+   <div id="welcomeScreen" class="w-full min-h-full flex flex-col items-center justify-center p-6">
+    <div class="text-center bounce-in"><!-- Mascot -->
+     <div class="mascot text-8xl mb-4">
+      🦉
+     </div>
+     <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl max-w-md mx-auto">
+      <div class="flex justify-center gap-2 mb-4"><span class="star text-3xl" style="animation-delay: 0s;">⭐</span> <span class="star text-3xl" style="animation-delay: 0.3s;">🌟</span> <span class="star text-3xl" style="animation-delay: 0.6s;">⭐</span>
+      </div>
+      <h1 id="judulUjian" class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 mb-2">Ulangan IPAS Bab 5</h1>
+      <h2 id="namaBab" class="text-xl md:text-2xl font-bold text-gray-700 mb-4">"Ini Khas Daerahku"</h2>
+      <p class="text-gray-600 mb-2">📚 Kelas 4 SD</p>
+      <p class="text-gray-500 text-sm mb-6">Yuk, uji pemahamanmu tentang keanekaragaman Indonesia!</p><button onclick="showLogin()" class="btn-primary text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg flex items-center justify-center gap-2 mx-auto"> <span>🚀</span> Ayo Mulai! </button>
+     </div><!-- Decorative Elements -->
+     <div class="flex justify-center gap-4 mt-6"><span class="floating text-4xl" style="animation-delay: 0s;">🌺</span> <span class="floating text-4xl" style="animation-delay: 0.5s;">🦋</span> <span class="floating text-4xl" style="animation-delay: 1s;">🌴</span> <span class="floating text-4xl" style="animation-delay: 1.5s;">🐠</span>
+     </div>
+    </div>
+   </div><!-- Login Screen -->
+   <div id="loginScreen" class="w-full min-h-full flex flex-col items-center justify-center p-6 hidden">
+    <div class="card-gradient rounded-3xl p-8 shadow-2xl max-w-md w-full slide-up">
+     <div class="text-center mb-6">
+      <div class="text-6xl mb-3">
+       👋
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800">Hai, Sobat Pintar!</h2>
+      <p class="text-gray-600">Kenalan dulu yuk!</p>
+     </div>
+     <form onsubmit="handleLogin(event)" class="space-y-5">
+      <div><label class="block text-gray-700 font-semibold mb-2 flex items-center gap-2"> <span>👤</span> Nama Lengkap </label> <input type="text" id="namaSiswa" required placeholder="Tulis nama lengkapmu..." class="w-full px-5 py-4 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-all text-gray-700 bg-white/80">
+      </div>
+      <div><label class="block text-gray-700 font-semibold mb-2 flex items-center gap-2"> <span>🏫</span> Asal Sekolah </label> <input type="text" id="asalSekolah" required placeholder="Tulis nama sekolahmu..." class="w-full px-5 py-4 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-all text-gray-700 bg-white/80">
+      </div><button type="submit" class="btn-primary w-full text-white font-bold py-4 rounded-full text-lg shadow-lg flex items-center justify-center gap-2"> <span>✨</span> Masuk </button>
+     </form><button onclick="showWelcome()" class="mt-4 text-purple-600 hover:text-purple-800 font-semibold flex items-center justify-center gap-1 mx-auto"> <span>←</span> Kembali </button>
+    </div>
+   </div><!-- Home Screen -->
+   <div id="homeScreen" class="w-full min-h-full flex flex-col p-6 hidden"><!-- Header -->
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg mb-6 slide-up">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-2xl">
+        🎓
+       </div>
+       <div>
+        <p class="font-bold text-gray-800" id="displayNama">Nama Siswa</p>
+        <p class="text-sm text-gray-500" id="displaySekolah">Asal Sekolah</p>
+       </div>
+      </div><button onclick="handleLogout()" class="text-gray-500 hover:text-red-500 transition-colors"> <span class="text-2xl">🚪</span> </button>
+     </div>
+    </div><!-- Menu Cards -->
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto w-full"><!-- Latihan --> <button onclick="startQuiz()" class="btn-menu card-gradient rounded-3xl p-6 shadow-xl text-center">
+      <div class="text-7xl mb-4 floating">
+       📝
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Ayo Mulai Latihan!</h3><p class="text-gray-600 text-sm">25 soal pilihan ganda acak</p>
+      <div class="mt-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 px-6 rounded-full font-semibold inline-block">
+       Mulai →
+      </div></button> <!-- Materi --> <button onclick="showMateri()" class="btn-menu card-gradient rounded-3xl p-6 shadow-xl text-center">
+      <div class="text-7xl mb-4 floating" style="animation-delay: 0.5s;">
+       📖
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Materi</h3><p class="text-gray-600 text-sm">Pelajari materi bab 5</p>
+      <div class="mt-4 bg-gradient-to-r from-green-500 to-teal-500 text-white py-2 px-6 rounded-full font-semibold inline-block">
+       Buka →
+      </div></button> <!-- Peringkat --> <button onclick="showLeaderboard()" class="btn-menu card-gradient rounded-3xl p-6 shadow-xl text-center">
+      <div class="text-7xl mb-4 floating" style="animation-delay: 1s;">
+       🏆
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Peringkat</h3><p class="text-gray-600 text-sm">Lihat papan skor</p>
+      <div class="mt-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-2 px-6 rounded-full font-semibold inline-block">
+       Lihat →
+      </div></button>
+    </div><!-- Footer Decoration -->
+    <div class="flex justify-center gap-4 mt-6"><span class="text-3xl">🌸</span> <span class="text-3xl">🦜</span> <span class="text-3xl">🌿</span>
+    </div>
+   </div><!-- Quiz Screen -->
+   <div id="quizScreen" class="w-full min-h-full flex flex-col p-4 md:p-6 hidden"><!-- Progress Header -->
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg mb-4 slide-up sticky top-0 z-10">
+     <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2"><span class="text-2xl">📝</span> <span class="font-bold text-gray-800">Soal <span id="currentQuestion">1</span>/25</span>
+      </div>
+      <div class="flex items-center gap-2"><span class="text-2xl">⏱️</span> <span id="timer" class="font-bold text-purple-600">00:00</span>
+      </div>
+     </div>
+     <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+      <div id="progressBar" class="progress-bar h-full rounded-full transition-all duration-300" style="width: 4%"></div>
+     </div>
+    </div><!-- Question Card -->
+    <div class="flex-1 card-gradient rounded-3xl p-5 md:p-8 shadow-xl overflow-auto mb-4">
+     <div id="questionContainer" class="slide-up">
+      <p id="questionText" class="text-lg md:text-xl font-semibold text-gray-800 mb-6 leading-relaxed"></p>
+      <div id="optionsContainer" class="space-y-3"><!-- Options will be inserted here -->
+      </div>
+     </div>
+    </div><!-- Navigation -->
+    <div class="flex justify-between items-center gap-4 sticky bottom-0 z-50 bg-gradient-bg pb-2"><button onclick="goHome()" class="bg-white/80 hover:bg-white text-gray-700 font-semibold py-3 px-6 rounded-full shadow-lg flex items-center gap-2 transition-all"> <span>🏠</span> Beranda </button> <button id="nextBtn" onclick="nextQuestion()" disabled class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"> Selanjutnya <span>→</span> </button>
+    </div>
+   </div><!-- Result Screen -->
+   <div id="resultScreen" class="w-full min-h-full flex flex-col items-center justify-center p-4 md:p-6 hidden overflow-auto">
+    <div id="confettiContainer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="card-gradient rounded-3xl p-6 md:p-8 shadow-2xl max-w-md w-full text-center bounce-in relative z-10">
+     <div id="resultEmoji" class="text-8xl mb-4">
+      🎉
+     </div>
+     <h2 class="text-2xl font-bold text-gray-800 mb-2">Selesai!</h2>
+     <p id="resultMessage" class="text-gray-600 mb-6">Kerja bagus!</p>
+     <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 mb-6">
+      <p class="text-gray-600 mb-2">Skor Kamu</p>
+      <p id="scoreDisplay" class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">0</p>
+      <p id="correctCount" class="text-gray-600 mt-2">0/25 Benar</p>
+      <p id="timeDisplay" class="text-sm text-gray-500 mt-2">Waktu: 00:00</p>
+     </div>
+     <div class="flex flex-col gap-2"><button onclick="showReview()" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center justify-center gap-2 transition-all"> <span>📖</span> Lihat Pembahasan </button> <button onclick="startQuiz()" class="btn-primary text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center justify-center gap-2 transition-all"> <span>🔄</span> Ulangi Latihan </button> <button onclick="goHome()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-full transition-all flex items-center justify-center gap-2"> <span>🏠</span> Kembali ke Awal </button>
+     </div>
+    </div>
+   </div><!-- Review Screen -->
+   <div id="reviewScreen" class="w-full min-h-full flex flex-col p-4 md:p-6 hidden">
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg mb-4 flex items-center justify-between sticky top-0 z-20">
+     <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2"><span>📖</span> Pembahasan Soal</h2><button onclick="showResultScreen()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-1"> <span>←</span> Kembali </button>
+    </div>
+    <div class="flex-1 overflow-auto space-y-4 pb-4">
+     <div id="reviewContainer"><!-- Review items will be inserted here -->
+     </div>
+    </div>
+   </div><!-- Materi Screen -->
+   <div id="materiScreen" class="w-full min-h-full flex flex-col p-4 md:p-6 hidden">
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg mb-4 flex items-center justify-between sticky top-0 z-20">
+     <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2"><span>📖</span> Materi Bab 5</h2><button onclick="goHome()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-1"> <span>←</span> Kembali </button>
+    </div>
+    <div class="flex-1 overflow-auto space-y-4"><!-- Materi Cards -->
+     <div class="card-gradient rounded-2xl p-5 shadow-lg slide-up">
+      <h3 class="font-bold text-lg text-purple-700 mb-3 flex items-center gap-2"><span>🌿</span> Keanekaragaman Hayati</h3>
+      <p class="text-gray-700 leading-relaxed mb-3">Keanekaragaman hayati adalah perbedaan bentuk dan perilaku makhluk hidup yang ada di Indonesia. Ada tiga tingkatan keanekaragaman hayati:</p>
+      <ul class="list-disc list-inside text-gray-600 space-y-2 ml-2">
+       <li><strong>Keanekaragaman Gen:</strong> Perbedaan dalam satu spesies (contoh: warna bunga mawar)</li>
+       <li><strong>Keanekaragaman Spesies:</strong> Perbedaan antar spesies (contoh: harimau, singa, macan tutul)</li>
+       <li><strong>Keanekaragaman Ekosistem:</strong> Perbedaan antar ekosistem (contoh: hutan, pantai, pegunungan)</li>
+      </ul>
+     </div>
+     <div class="card-gradient rounded-2xl p-5 shadow-lg slide-up" style="animation-delay: 0.1s;">
+      <h3 class="font-bold text-lg text-green-700 mb-3 flex items-center gap-2"><span>🗺️</span> Persebaran Fauna Indonesia</h3>
+      <div class="space-y-3 text-gray-700">
+       <div class="bg-blue-50 rounded-xl p-3">
+        <p class="font-semibold text-blue-700">Indonesia Bagian Barat:</p>
+        <p>Sumatera, Jawa, Kalimantan, Bali</p>
+        <p class="text-sm text-gray-600">Fauna: Gajah, Harimau, Orangutan, Siamang</p>
+       </div>
+       <div class="bg-yellow-50 rounded-xl p-3">
+        <p class="font-semibold text-yellow-700">Indonesia Bagian Tengah (Peralihan):</p>
+        <p>Sulawesi, Nusa Tenggara</p>
+        <p class="text-sm text-gray-600">Fauna: Komodo, Anoa, Babi Rusa</p>
+       </div>
+       <div class="bg-green-50 rounded-xl p-3">
+        <p class="font-semibold text-green-700">Indonesia Bagian Timur:</p>
+        <p>Papua, Maluku, Kepulauan Aru</p>
+        <p class="text-sm text-gray-600">Fauna: Cendrawasih, Kanguru Pohon, Kasuari</p>
+       </div>
+      </div>
+     </div>
+     <div class="card-gradient rounded-2xl p-5 shadow-lg slide-up" style="animation-delay: 0.2s;">
+      <h3 class="font-bold text-lg text-orange-700 mb-3 flex items-center gap-2"><span>💎</span> Sumber Daya Alam</h3>
+      <div class="grid grid-cols-2 gap-3">
+       <div class="bg-green-50 rounded-xl p-3">
+        <p class="font-semibold text-green-700">Hayati (Biotik)</p>
+        <p class="text-sm text-gray-600">Berasal dari makhluk hidup: hewan, tumbuhan</p>
+       </div>
+       <div class="bg-gray-50 rounded-xl p-3">
+        <p class="font-semibold text-gray-700">Non-hayati (Abiotik)</p>
+        <p class="text-sm text-gray-600">Bukan makhluk hidup: air, batu, mineral</p>
+       </div>
+       <div class="bg-blue-50 rounded-xl p-3">
+        <p class="font-semibold text-blue-700">Dapat Diperbarui</p>
+        <p class="text-sm text-gray-600">Matahari, air, angin, tumbuhan</p>
+       </div>
+       <div class="bg-red-50 rounded-xl p-3">
+        <p class="font-semibold text-red-700">Tidak Dapat Diperbarui</p>
+        <p class="text-sm text-gray-600">Minyak bumi, batu bara, emas</p>
+       </div>
+      </div>
+     </div>
+     <div class="card-gradient rounded-2xl p-5 shadow-lg slide-up" style="animation-delay: 0.3s;">
+      <h3 class="font-bold text-lg text-teal-700 mb-3 flex items-center gap-2"><span>🏔️</span> Mata Pencaharian Berdasarkan Daerah</h3>
+      <div class="space-y-2 text-gray-700">
+       <p>🌊 <strong>Pantai:</strong> Nelayan, petani garam</p>
+       <p>🏔️ <strong>Pegunungan:</strong> Petani sayur (kentang, wortel)</p>
+       <p>🌾 <strong>Dataran rendah:</strong> Petani padi, jagung</p>
+       <p>🌳 <strong>Hutan:</strong> Penebang kayu, pengumpul hasil hutan</p>
+      </div>
+     </div>
+     <div class="card-gradient rounded-2xl p-5 shadow-lg slide-up" style="animation-delay: 0.4s;">
+      <h3 class="font-bold text-lg text-pink-700 mb-3 flex items-center gap-2"><span>🌱</span> Pelestarian Sumber Daya Alam</h3>
+      <ul class="list-disc list-inside text-gray-600 space-y-2 ml-2">
+       <li>Reboisasi (penanaman kembali hutan)</li>
+       <li>Tidak menebang hutan sembarangan</li>
+       <li>Tidak menangkap ikan dengan bom atau pukat harimau</li>
+       <li>Tidak berburu hewan langka</li>
+       <li>Menghemat penggunaan air dan energi</li>
+      </ul>
+     </div>
+    </div>
+   </div><!-- Leaderboard Screen -->
+   <div id="leaderboardScreen" class="w-full min-h-full flex flex-col p-4 md:p-6 hidden">
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg mb-4 flex items-center justify-between sticky top-0 z-20">
+     <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2"><span>🏆</span> Papan Peringkat Lokal</h2><button onclick="goHome()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-1"> <span>←</span> Kembali </button>
+    </div>
+    <div class="flex-1 card-gradient rounded-2xl p-5 shadow-xl overflow-auto">
+     <div id="leaderboardList" class="space-y-2"><!-- Leaderboard items will be inserted here -->
+     </div>
+     <div id="emptyLeaderboard" class="text-center py-12">
+      <div class="text-6xl mb-4">
+       📊
+      </div>
+      <p class="text-gray-500">Belum ada data peringkat.</p>
+      <p class="text-gray-400 text-sm">Yuk, jadi yang pertama mengerjakan soal!</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      judul_ujian: "Ulangan IPAS Bab 5",
+      nama_bab: '"Ini Khas Daerahku"'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // State
+    let currentUser = null;
+    let allScores = [];
+    let currentQuestionIndex = 0;
+    let shuffledQuestions = [];
+    let userAnswers = [];
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    
+    // Questions Bank
+    const questionsBank = [
+      {
+        question: "Perbedaan bentuk dan perilaku makhluk hidup yang ada di Indonesia disebut . . . .",
+        options: ["Keanekaragaman budaya", "Keanekaragaman hayati", "Keanekaragaman alam", "Keanekaragaman sosial"],
+        correct: 1,
+        pembahasan: "Keanekaragaman hayati adalah perbedaan dalam bentuk, ukuran, warna, dan perilaku dari berbagai makhluk hidup yang ada di suatu wilayah, termasuk Indonesia yang sangat kaya akan keragaman hayati."
+      },
+      {
+        question: "Perbedaan warna bunga mawar merah, putih, dan pink merupakan contoh keanekaragaman . . . .",
+        options: ["Keanekaragaman gen", "Keanekaragaman spesies", "Keanekaragaman ekosistem", "Keanekaragaman budaya"],
+        correct: 0,
+        pembahasan: "Keanekaragaman gen terjadi dalam satu spesies yang sama (mawar) tetapi memiliki perbedaan dalam gen yang menghasilkan warna berbeda."
+      },
+      {
+        question: "Harimau, singa, dan macan tutul termasuk contoh keanekaragaman . . . .",
+        options: ["Keanekaragaman gen", "Keanekaragaman spesies", "Keanekaragaman ekosistem", "Keanekaragaman individu"],
+        correct: 1,
+        pembahasan: "Harimau, singa, dan macan tutul adalah spesies yang berbeda-beda dari jenis kucing besar (Felidae), sehingga ini merupakan keanekaragaman spesies."
+      },
+      {
+        question: "Wilayah persebaran fauna Indonesia bagian barat meliputi . . . .",
+        options: ["Papua, Maluku, Kepulauan Aru", "Sulawesi, Nusa Tenggara", "Sumatera, Jawa, Kalimantan, Bali", "Hanya Jawa dan Bali"],
+        correct: 2,
+        pembahasan: "Fauna Indonesia bagian barat mencakup Sumatera, Jawa, Kalimantan, dan Bali dengan fauna khas seperti gajah, harimau, dan orangutan."
+      },
+      {
+        question: "Hewan khas dari wilayah Indonesia bagian timur adalah . . . .",
+        options: ["Gajah dan harimau", "Anoa dan babi rusa", "Cendrawasih dan kanguru pohon", "Orangutan dan siamang"],
+        correct: 2,
+        pembahasan: "Cendrawasih dan kanguru pohon adalah hewan khas dari Indonesia bagian timur, terutama ditemukan di Papua dan sekitarnya."
+      },
+      {
+        question: "Lidah buaya dapat dimanfaatkan sebagai . . . .",
+        options: ["Bahan makanan", "Penyubur rambut", "Bahan bangunan", "Alat musik"],
+        correct: 1,
+        pembahasan: "Lidah buaya (aloe vera) mengandung banyak nutrisi dan banyak digunakan sebagai penyubur rambut dan perawatan kulit."
+      },
+      {
+        question: "Daerah pegunungan cocok untuk menanam tanaman . . . .",
+        options: ["Padi dan jagung", "Kentang dan wortel", "Kelapa dan tebu", "Rumput laut"],
+        correct: 1,
+        pembahasan: "Di daerah pegunungan dengan iklim dingin, tanaman seperti kentang, wortel, dan kubis tumbuh dengan baik."
+      },
+      {
+        question: "Mata pencaharian utama masyarakat di daerah pantai adalah . . . .",
+        options: ["Petani", "Nelayan", "Peternak", "Penambang"],
+        correct: 1,
+        pembahasan: "Nelayan adalah pekerjaan utama masyarakat pantai karena mereka memanfaatkan sumber daya laut untuk mencari ikan dan hasil laut lainnya."
+      },
+      {
+        question: "Sumber daya alam yang berasal dari makhluk hidup disebut sumber daya alam . . .",
+        options: ["Abiotik", "Biotik", "Mineral", "Anorganik"],
+        correct: 1,
+        pembahasan: "Sumber daya alam hayati (biotik) adalah sumber daya yang berasal dari makhluk hidup seperti hewan, tumbuhan, dan mikroorganisme."
+      },
+      {
+        question: "Perdagangan antar daerah dilakukan karena . . . .",
+        options: ["Semua daerah memiliki sumber daya yang sama", "Setiap daerah memiliki kelebihan dan kekurangan sumber daya", "Untuk menghabiskan barang", "Tidak ada alasan khusus"],
+        correct: 1,
+        pembahasan: "Setiap daerah memiliki keunikan sumber daya alam, sehingga perdagangan antar daerah membantu memenuhi kebutuhan masing-masing wilayah."
+      },
+      {
+        question: "Perbedaan antara mata pencaharian dan profesi adalah . . . .",
+        options: ["Tidak ada perbedaan", "Profesi memerlukan keahlian khusus dan pendidikan", "Mata pencaharian lebih sulit", "Profesi tidak memerlukan pendidikan"],
+        correct: 1,
+        pembahasan: "Profesi adalah pekerjaan yang memerlukan pendidikan dan keahlian khusus (dokter, guru), sedangkan mata pencaharian adalah cara umum memenuhi kebutuhan (petani, nelayan)."
+      },
+      {
+        question: "Contoh hewan yang hidup di wilayah peralihan Indonesia adalah . . . .",
+        options: ["Komodo dan anoa", "Gajah dan badak", "Cendrawasih dan kasuari", "Harimau dan orangutan"],
+        correct: 0,
+        pembahasan: "Komodo dan anoa merupakan fauna khas di wilayah peralihan (Nusa Tenggara dan Sulawesi) yang memiliki ciri-ciri unik."
+      },
+      {
+        question: "Kayu jati dan bambu dapat dimanfaatkan sebagai bahan . . . .",
+        options: ["Sandang (pakaian)", "Pangan (makanan)", "Papan (bangunan)", "Obat-obatan"],
+        correct: 2,
+        pembahasan: "Kayu jati dan bambu adalah bahan bangunan yang kuat dan tahan lama, sering digunakan untuk membuat rumah, furniture, dan struktur bangunan lainnya."
+      },
+      {
+        question: "Salah satu cara melestarikan sumber daya alam adalah . . . .",
+        options: ["Menebang hutan sesuka hati", "Menangkap ikan dengan bom", "Melakukan reboisasi (penanaman kembali hutan)", "Berburu hewan langka"],
+        correct: 2,
+        pembahasan: "Reboisasi adalah kegiatan penanaman pohon kembali di hutan yang telah gundul untuk melestarikan dan mengembalikan fungsi hutan."
+      },
+      {
+        question: "Contoh sumber daya alam nonhayati (abiotik) adalah . . . .",
+        options: ["Padi dan jagung", "Ikan dan udang", "Air dan batu", "Pohon jati dan bambu"],
+        correct: 2,
+        pembahasan: "Sumber daya alam nonhayati (abiotik) adalah sumber daya yang bukan berasal dari makhluk hidup, seperti air, batu, mineral, dan logam."
+      },
+      {
+        question: "Dampak positif dari perkembangan daerah adalah . . . .",
+        options: ["Meningkatnya konflik sosial", "Munculnya profesi baru dan pertukaran budaya", "Hilangnya budaya lokal", "Persaingan lapangan kerja yang ketat"],
+        correct: 1,
+        pembahasan: "Perkembangan daerah membawa dampak positif seperti munculnya profesi baru, pertumbuhan ekonomi, dan pertukaran budaya yang memperkaya masyarakat."
+      },
+      {
+        question: "Garam merupakan hasil sumber daya alam dari daerah . . . .",
+        options: ["Pegunungan", "Hutan", "Pantai", "Sungai"],
+        correct: 2,
+        pembahasan: "Garam diproduksi di daerah pantai melalui penguapan air laut yang menghasilkan kristal garam."
+      },
+      {
+        question: "Suling dan angklung terbuat dari . . . .",
+        options: ["Kayu jati", "Bambu", "Rotan", "Kulit hewan"],
+        correct: 1,
+        pembahasan: "Suling dan angklung adalah alat musik tradisional Indonesia yang dibuat dari bambu dengan cara diukir dan dilubangi."
+      },
+      {
+        question: "Ekosistem adalah contoh dari keanekaragaman . . . .",
+        options: ["Gen", "Spesies", "Tingkat ekosistem", "Individu"],
+        correct: 2,
+        pembahasan: "Ekosistem merupakan tingkat keanekaragaman hayati tertinggi yang mencakup berbagai spesies dan lingkungan fisik yang saling berinteraksi."
+      },
+      {
+        question: "Sikap yang baik dalam menghadapi perkembangan daerah adalah . . . .",
+        options: ["Menolak semua pendatang", "Terbuka dan menghormati perbedaan", "Meninggalkan budaya lokal", "Hanya menerima pendatang yang kaya"],
+        correct: 1,
+        pembahasan: "Sikap terbuka dan menghormati perbedaan membantu menciptakan masyarakat yang harmonis dan dapat memanfaatkan perkembangan secara positif."
+      },
+      {
+        question: "Contoh sumber daya alam yang dapat diperbarui adalah . . . .",
+        options: ["Emas", "Minyak bumi", "Matahari", "Batu bara"],
+        correct: 2,
+        pembahasan: "Matahari adalah sumber energi yang dapat diperbarui karena selalu tersedia setiap hari dan tidak akan habis."
+      },
+      {
+        question: "Sumber daya alam yang berasal dari makhluk hidup disebut . . . .",
+        options: ["Sumber daya alam nonhayati", "Sumber daya alam buatan", "Sumber daya alam hayati", "Sumber daya alam energi"],
+        correct: 2,
+        pembahasan: "Sumber daya alam hayati adalah semua sumber daya yang berasal dari makhluk hidup seperti hutan, peternakan, dan perikanan."
+      },
+      {
+        question: "Burung Cendrawasih merupakan fauna khas dari daerah . . . .",
+        options: ["Sumatera", "Kalimantan", "Papua", "Sulawesi"],
+        correct: 2,
+        pembahasan: "Cendrawasih adalah burung yang sangat indah dan langka yang hanya ditemukan di Papua dan Maluku."
+      },
+      {
+        question: "Kegiatan menanam kembali pohon di hutan yang gundul disebut . . . .",
+        options: ["Deforestasi", "Reboisasi", "Urbanisasi", "Industrialisasi"],
+        correct: 1,
+        pembahasan: "Reboisasi adalah program menanam pohon kembali untuk mengembalikan fungsi hutan yang telah rusak atau gundul."
+      },
+      {
+        question: "Badak bercula satu merupakan hewan langka yang dilindungi di . . . .",
+        options: ["Taman Nasional Komodo", "Taman Nasional Ujung Kulon", "Taman Nasional Lorentz", "Taman Nasional Bromo"],
+        correct: 1,
+        pembahasan: "Badak bercula satu (Javan Rhino) adalah hewan yang sangat langka dan dilindungi di Taman Nasional Ujung Kulon, Jawa Barat."
+      },
+      {
+        question: "Indonesia memiliki keragaman sumber daya alam karena . . . .",
+        options: ["wilayahnya sempit", "bentang alamnya beragam", "penduduknya sedikit", "iklimnya selalu sama"],
+        correct: 1,
+        pembahasan: "Indonesia memiliki bentang alam yang sangat beragam mulai dari pegunungan, lembah, pantai, hutan tropis yang menghasilkan keanekaragaman sumber daya alam."
+      },
+      {
+        question: "Manfaat utama dari kulit kina bagi kesehatan manusia adalah . . . .",
+        options: ["Sebagai pemanis alami", "Sebagai obat antimalaria", "Sebagai obat influenza", "Sebagai bahan pembuatan losion"],
+        correct: 1,
+        pembahasan: "Kulit kina mengandung senyawa kinin yang telah lama digunakan sebagai obat antimalaria dan demam yang efektif."
+      },
+      {
+        question: "Perhatikan bahan-bahan keanekaragaman hayati berikut (1) Lidah buaya (2) Kayu/bambu (3) Kayu putih (4) Serai. Bahan sumber daya yang dimanfaatkan untuk kosmetik adalah . . . .",
+        options: ["1 dan 2", "1 dan 3", "2 dan 3", "2 dan 4"],
+        correct: 1,
+        pembahasan: "Lidah buaya dan kayu putih banyak digunakan dalam industri kosmetik untuk perawatan kulit dan rambut karena kandungan nutrisi dan minyak atsirinya."
+      },
+      {
+        question: "Sumber daya alam yang berasal dari benda mati dikenal sebagai sumber daya alam nonhayati. Contohnya adalah . . . .",
+        options: ["Batu bara", "Pohon cemara", "Kerbau", "Padi"],
+        correct: 0,
+        pembahasan: "Batu bara adalah sumber daya alam nonhayati yang berasal dari fosil organik dari masa lalu dan tidak termasuk makhluk hidup."
+      },
+      {
+        question: "Perhatikan mata pencaharian di masyarakat berikut (1) Tukang kayu (2) Nelayan (3) Berburu (4) Bertani rumput laut. Mata pencaharian yang cocok di bentang alam hutan adalah . . . .",
+        options: ["1 dan 2", "1 dan 3", "2 dan 3", "2 dan 4"],
+        correct: 1,
+        pembahasan: "Tukang kayu dan berburu adalah pekerjaan yang cocok dilakukan di daerah hutan karena sumber daya alam yang tersedia."
+      },
+      {
+        question: "Yang dimaksud dengan profesi adalah . . . .",
+        options: ["Cara seseorang memenuhi kebutuhan dasar saja", "Pekerjaan yang memerlukan keahlian dan pendidikan khusus", "Semua jenis pekerjaan", "Pekerjaan tanpa keterampilan khusus"],
+        correct: 1,
+        pembahasan: "Profesi adalah pekerjaan yang memerlukan keahlian, pengetahuan, dan pendidikan khusus, seperti dokter, guru, pengacara, dan insinyur."
+      }
+    ];
+    
+    // Shuffle function
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+    
+    // Screen navigation
+    function showScreen(screenId) {
+      const screens = ['welcomeScreen', 'loginScreen', 'homeScreen', 'quizScreen', 'resultScreen', 'materiScreen', 'leaderboardScreen', 'reviewScreen'];
+      screens.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+    
+    function showWelcome() {
+      showScreen('welcomeScreen');
+    }
+    
+    function showLogin() {
+      showScreen('loginScreen');
+    }
+    
+    function handleLogin(event) {
+      event.preventDefault();
+      const nama = document.getElementById('namaSiswa').value.trim();
+      const sekolah = document.getElementById('asalSekolah').value.trim();
+      
+      if (nama && sekolah) {
+        currentUser = { nama, sekolah };
+        document.getElementById('displayNama').textContent = nama;
+        document.getElementById('displaySekolah').textContent = sekolah;
+        showScreen('homeScreen');
+      }
+    }
+    
+    function handleLogout() {
+      currentUser = null;
+      document.getElementById('namaSiswa').value = '';
+      document.getElementById('asalSekolah').value = '';
+      showScreen('welcomeScreen');
+    }
+    
+    function goHome() {
+      stopTimer();
+      showScreen('homeScreen');
+    }
+    
+    function showMateri() {
+      showScreen('materiScreen');
+    }
+    
+    function showLeaderboard() {
+      renderLeaderboard();
+      showScreen('leaderboardScreen');
+    }
+    
+    // Quiz functions
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      userAnswers = [];
+      elapsedSeconds = 0;
+      
+      // Shuffle questions and take 25
+      shuffledQuestions = shuffleArray(questionsBank).slice(0, 25).map(q => {
+        // Shuffle options for each question
+        const optionsWithIndex = q.options.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+        const shuffledOptions = shuffleArray(optionsWithIndex);
+        const newCorrectIndex = shuffledOptions.findIndex(opt => opt.originalIndex === q.correct);
+        
+        return {
+          question: q.question,
+          options: shuffledOptions.map(opt => opt.text),
+          correct: newCorrectIndex,
+          pembahasan: q.pembahasan
+        };
+      });
+      
+      showScreen('quizScreen');
+      startTimer();
+      renderQuestion();
+    }
+    
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+    
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+    
+    function updateTimerDisplay() {
+      const minutes = Math.floor(elapsedSeconds / 60).toString().padStart(2, '0');
+      const seconds = (elapsedSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+    }
+    
+    function renderQuestion() {
+      const q = shuffledQuestions[currentQuestionIndex];
+      const container = document.getElementById('questionContainer');
+      
+      document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+      document.getElementById('progressBar').style.width = `${((currentQuestionIndex + 1) / 25) * 100}%`;
+      
+      document.getElementById('questionText').textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+      
+      const optionsHtml = q.options.map((opt, idx) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const isSelected = userAnswers[currentQuestionIndex] === idx;
+        return `
+          <button onclick="selectOption(${idx})" 
+            class="option-btn w-full text-left p-4 rounded-xl bg-white shadow-md flex items-center gap-3 ${isSelected ? 'selected' : ''}">
+            <span class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center font-bold text-purple-700 flex-shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-gray-700">${opt}</span>
+          </button>
+        `;
+      }).join('');
+      
+      document.getElementById('optionsContainer').innerHTML = optionsHtml;
+      
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = userAnswers[currentQuestionIndex] === undefined;
+      nextBtn.textContent = currentQuestionIndex === 24 ? 'Selesai ✓' : 'Selanjutnya →';
+    }
+    
+    function selectOption(index) {
+      userAnswers[currentQuestionIndex] = index;
+      document.getElementById('nextBtn').disabled = false;
+      
+      // Update UI
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('selected');
+        if (idx === index) {
+          btn.classList.add('selected');
+        }
+      });
+    }
+    
+    function nextQuestion() {
+      if (currentQuestionIndex < 24) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else if (currentQuestionIndex === 24) {
+        finishQuiz();
+      }
+    }
+    
+    function finishQuiz() {
+      stopTimer();
+      
+      // Calculate score
+      let correctCount = 0;
+      shuffledQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) {
+          correctCount++;
+        }
+      });
+      
+      const score = Math.round((correctCount / 25) * 100);
+      const minutes = Math.floor(elapsedSeconds / 60).toString().padStart(2, '0');
+      const seconds = (elapsedSeconds % 60).toString().padStart(2, '0');
+      const timeString = `${minutes}:${seconds}`;
+      
+      // Save score locally
+      if (currentUser) {
+        allScores.push({
+          nama_siswa: currentUser.nama,
+          asal_sekolah: currentUser.sekolah,
+          skor: score,
+          total_benar: correctCount,
+          total_soal: 25,
+          waktu_tempuh: timeString,
+          tanggal: new Date().toISOString()
+        });
+      }
+      
+      showResult(score, correctCount, timeString);
+    }
+    
+    function showResult(score, correctCount, timeString) {
+      showScreen('resultScreen');
+      
+      // Confetti
+      createConfetti();
+      
+      // Result display
+      let emoji, message;
+      if (score >= 90) {
+        emoji = '🏆';
+        message = 'Luar biasa! Kamu sangat hebat!';
+      } else if (score >= 70) {
+        emoji = '🎉';
+        message = 'Bagus sekali! Pertahankan!';
+      } else if (score >= 50) {
+        emoji = '💪';
+        message = 'Lumayan! Terus belajar ya!';
+      } else {
+        emoji = '📚';
+        message = 'Ayo belajar lagi! Kamu pasti bisa!';
+      }
+      
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultMessage').textContent = message;
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('correctCount').textContent = `${correctCount}/25 Benar`;
+      document.getElementById('timeDisplay').textContent = `Waktu: ${timeString}`;
+    }
+    
+    function createConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      
+      const colors = ['🎊', '🎉', '⭐', '🌟', '✨', '💫', '🎈'];
+      
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('span');
+        confetti.className = 'confetti text-2xl';
+        confetti.textContent = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.animationDelay = `${Math.random() * 2}s`;
+        confetti.style.animationDuration = `${2 + Math.random() * 2}s`;
+        container.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+    
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboardList');
+      const empty = document.getElementById('emptyLeaderboard');
+      
+      if (allScores.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      
+      empty.classList.add('hidden');
+      
+      // Sort by score descending, then by date
+      const sorted = [...allScores].sort((a, b) => {
+        if (b.skor !== a.skor) return b.skor - a.skor;
+        return new Date(b.tanggal) - new Date(a.tanggal);
+      });
+      
+      // Take top 100
+      const top100 = sorted.slice(0, 100);
+      
+      list.innerHTML = top100.map((item, idx) => {
+        const medals = ['🥇', '🥈', '🥉'];
+        const medal = idx < 3 ? medals[idx] : `${idx + 1}.`;
+        const bgColor = idx === 0 ? 'bg-yellow-50 border-yellow-300' : 
+                        idx === 1 ? 'bg-gray-50 border-gray-300' : 
+                        idx === 2 ? 'bg-orange-50 border-orange-300' : 
+                        idx < 10 ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200';
+        
+        return `
+          <div class="leaderboard-item flex items-center gap-3 p-3 rounded-lg border-2 ${bgColor}" style="animation-delay: ${idx * 0.02}s">
+            <div class="text-lg font-bold w-8 text-center flex-shrink-0">${medal}</div>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-gray-800 truncate">${item.nama_siswa}</p>
+              <p class="text-xs text-gray-500 truncate">${item.asal_sekolah}</p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <p class="text-lg font-bold text-purple-600">${item.skor}</p>
+              <p class="text-xs text-gray-400">${item.total_benar}/25</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function showReview() {
+      renderReview();
+      showScreen('reviewScreen');
+    }
+    
+    function renderReview() {
+      const container = document.getElementById('reviewContainer');
+      
+      container.innerHTML = shuffledQuestions.map((q, idx) => {
+        const userAnswer = userAnswers[idx];
+        const isCorrect = userAnswer === q.correct;
+        const letters = ['A', 'B', 'C', 'D'];
+        
+        return `
+          <div class="card-gradient rounded-2xl p-4 shadow-lg border-l-4 ${isCorrect ? 'border-green-500' : 'border-red-500'} slide-up" style="animation-delay: ${idx * 0.05}s">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-8 h-8 rounded-full ${isCorrect ? 'bg-green-500' : 'bg-red-500'} text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
+                ${isCorrect ? '✓' : '✗'}
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-gray-800 text-sm">${idx + 1}. ${q.question}</p>
+                <p class="text-xs ${isCorrect ? 'text-green-600' : 'text-red-600'} font-semibold mt-1">
+                  ${isCorrect ? 'Benar! 🎉' : 'Salah! 📚'}
+                </p>
+              </div>
+            </div>
+            
+            <div class="ml-11 space-y-2 mb-3">
+              ${q.options.map((opt, optIdx) => {
+                const isUserAnswer = userAnswer === optIdx;
+                const isCorrectAnswer = q.correct === optIdx;
+                let bgClass = 'bg-gray-50 border-gray-300';
+                let textClass = 'text-gray-600';
+                
+                if (isCorrectAnswer) {
+                  bgClass = 'bg-green-50 border-green-500';
+                  textClass = 'text-green-700 font-semibold';
+                } else if (isUserAnswer) {
+                  bgClass = 'bg-red-50 border-red-500';
+                  textClass = 'text-red-700 font-semibold';
+                }
+                
+                return `
+                  <div class="flex items-start gap-2 p-2 rounded border-2 ${bgClass}">
+                    <span class="text-xs font-bold ${textClass}">${letters[optIdx]}</span>
+                    <span class="text-xs ${textClass}">${opt}</span>
+                    ${isCorrectAnswer ? '<span class="ml-auto text-sm">✓</span>' : ''}
+                    ${isUserAnswer && !isCorrectAnswer ? '<span class="ml-auto text-sm">✗</span>' : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            
+            <div class="ml-11 bg-blue-50 border-l-4 border-blue-500 p-3 rounded">
+              <p class="text-xs font-semibold text-blue-700 mb-1">💡 Pembahasan:</p>
+              <p class="text-xs text-blue-600 leading-relaxed">${q.pembahasan}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function showResultScreen() {
+      showScreen('resultScreen');
+    }
+    
+    // Element SDK
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      document.getElementById('judulUjian').textContent = config.judul_ujian || defaultConfig.judul_ujian;
+      document.getElementById('namaBab').textContent = config.nama_bab || defaultConfig.nama_bab;
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['judul_ujian', config.judul_ujian || defaultConfig.judul_ujian],
+        ['nama_bab', config.nama_bab || defaultConfig.nama_bab]
+      ]);
+    }
+    
+    // Initialize
+    function init() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+    }
+    
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8a17d477cfce75',t:'MTc3MDIwNzMyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
